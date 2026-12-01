@@ -48,7 +48,7 @@ export class TableService {
 
   async list(options: any = {}) {
     const defaultOptions = {
-      sysparm_fields: 'sys_id,sys_created_on',
+//      sysparm_fields: 'sys_id,sys_created_on',
     };
     const searchParamString = getSearchParamString(options, defaultOptions);
     try {

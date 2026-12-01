@@ -41,7 +41,7 @@ export const x_0221_fmqa_quiz = Table({
     allowUiActions: true,
     allowWebServiceAccess: true,
     autoNumber: {
-        number: 172,
+        number: 178,
         numberOfDigits: 6,
         prefix: 'QUIZ',
     },

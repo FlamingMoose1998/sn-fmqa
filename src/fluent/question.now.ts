@@ -1,4 +1,4 @@
-import { Table, StringColumn, BooleanColumn, ChoiceColumn, ReferenceColumn } from '@servicenow/sdk/core'
+import { Table, StringColumn, BooleanColumn, ChoiceColumn, ReferenceColumn, ListColumn } from '@servicenow/sdk/core'
 
 export const x_0221_fmqa_question = Table({
     name: 'x_0221_fmqa_question',
@@ -101,6 +101,14 @@ export const x_0221_fmqa_question = Table({
         answer: StringColumn({
             maxLength: 400,
         }),
+        audiences: ListColumn({
+            attributes: {
+                no_sort: true,
+                slushbucket_ref_no_expand: true,
+            },
+            maxLength: 1024,
+            referenceTable: 'x_0221_fmqa_audience',
+        }),
     },
     actions: {
         read: true,
@@ -145,4 +153,5 @@ export const x_0221_fmqa_question = Table({
             element: 'qa',
         },
     ],
+    dbObjectId: true,
 })

@@ -127,6 +127,10 @@ declare global {
                         table: 'sys_scope_privilege'
                         id: 'ea6f9200832c1310429b6260ceaad3a3'
                     }
+                    ec351cd183b01f10429b6260ceaad3a3: {
+                        table: 'sys_ui_action'
+                        id: 'ec351cd183b01f10429b6260ceaad3a3'
+                    }
                     edf9e2c5835cdf90429b6260ceaad3f8: {
                         table: 'sys_scope_privilege'
                         id: 'edf9e2c5835cdf90429b6260ceaad3f8'
@@ -476,6 +480,15 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_documentation'
+                        id: '0a048c637587433d8f70e521fb8b5a41'
+                        key: {
+                            name: 'x_0221_fmqa_question'
+                            element: 'audiences'
+                            language: 'en'
+                        }
+                    },
+                    {
                         table: 'sys_ui_element'
                         id: '0a88b5d083601310429b6260ceaad315'
                         key: {
@@ -744,7 +757,7 @@ declare global {
                     {
                         table: 'sys_ux_lib_asset'
                         id: '12cbde24273a495abda27bf154e9dea3'
-                        deleted: false
+                        deleted: true
                         key: {
                             name: 'x_0221_fmqa/vendor-react-dom--7ff6a980'
                         }
@@ -865,6 +878,14 @@ declare global {
                         key: {
                             name: 'x_0221_fmqa_quiz_round'
                             element: 'quiz'
+                        }
+                    },
+                    {
+                        table: 'sn_glider_source_artifact_m2m'
+                        id: '18cb50a309fc487486f5162f04b7e7cd'
+                        key: {
+                            application_file: '61e4c34064e74ab9ae9e6618258bc926'
+                            source_artifact: '268231646fff4e28b0649df34956290c'
                         }
                     },
                     {
@@ -1913,6 +1934,23 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_ui_element'
+                        id: '4ca09fca83b4d350429b6260ceaad3a4'
+                        key: {
+                            sys_ui_section: {
+                                id: '7996391c83201310429b6260ceaad3b0'
+                                key: {
+                                    name: 'x_0221_fmqa_question'
+                                    caption: 'NULL'
+                                    view: 'Default view'
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: 'audiences'
+                            position: '19'
+                        }
+                    },
+                    {
                         table: 'sn_glider_source_artifact_m2m'
                         id: '4ce17fe68cba46699f93f7176f07cb75'
                         deleted: true
@@ -2107,6 +2145,14 @@ declare global {
                             }
                             element: '.split'
                             position: '3'
+                        }
+                    },
+                    {
+                        table: 'sn_glider_source_artifact_m2m'
+                        id: '59e5c181bd0e4383911819b2e2fb2674'
+                        key: {
+                            application_file: '32c47991bc8f43fda07ca788c548254f'
+                            source_artifact: '268231646fff4e28b0649df34956290c'
                         }
                     },
                     {
@@ -2375,6 +2421,7 @@ declare global {
                     {
                         table: 'sn_glider_source_artifact_m2m'
                         id: '73f0cde0c0484463bc2542f070402794'
+                        deleted: true
                         key: {
                             application_file: '8757819c4a3e4985bfc99c2a4feb74de'
                             source_artifact: '268231646fff4e28b0649df34956290c'
@@ -2740,7 +2787,7 @@ declare global {
                     {
                         table: 'sys_ux_lib_asset'
                         id: '8757819c4a3e4985bfc99c2a4feb74de'
-                        deleted: false
+                        deleted: true
                         key: {
                             name: 'x_0221_fmqa/vendor-react-dom--7ff6a980.js.map'
                         }
@@ -3306,6 +3353,7 @@ declare global {
                     {
                         table: 'sn_glider_source_artifact_m2m'
                         id: 'a299d1ce004a4d00b39a0807b9b8d413'
+                        deleted: true
                         key: {
                             application_file: '12cbde24273a495abda27bf154e9dea3'
                             source_artifact: '268231646fff4e28b0649df34956290c'
@@ -3716,6 +3764,14 @@ declare global {
                             name: 'x_0221_fmqa_quiz'
                             element: 'number'
                             language: 'en'
+                        }
+                    },
+                    {
+                        table: 'sys_dictionary'
+                        id: 'c1f41cfb926d49a2942e0dea70a672da'
+                        key: {
+                            name: 'x_0221_fmqa_question'
+                            element: 'audiences'
                         }
                     },
                     {

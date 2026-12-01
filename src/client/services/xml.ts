@@ -1,18 +1,25 @@
-export function unloadRecord(table: string, json: any): string {
-  const xmlString = singleJsonToXmlString(table, json);
+type PrimitiveRecord = Record<string, string | number | boolean>;
+
+interface DataDefinitionType {
+  table: string,
+  recordList: PrimitiveRecord[]
+}
+
+export function unloadRecord(table: string, record: PrimitiveRecord): string {
+  const xmlString = singleRecordToXmlString(table, record);
 
   return wrap(xmlString)
 }
 
-export function unloadRecords(table: string, jsonList: any[]){
-  const xmlString = multiJsonToXmlString(table, jsonList);
+export function unloadRecords(table: string, recordList: PrimitiveRecord[]){
+  const xmlString = multiRecordToXmlString(table, recordList);
 
   return wrap(xmlString)
 }
 
-export function unloadMultipleTables(definitions: any[]){
+export function unloadMultipleTables(definitions: DataDefinitionType[]){
   const xmlString = definitions.map(({ table, recordList }) => {
-    return multiJsonToXmlString(table, recordList);
+    return multiRecordToXmlString(table, recordList);
   }).join('');
 
   return wrap(xmlString);
@@ -23,7 +30,7 @@ function wrap(xmlString: string){
 }
 
 
-function singleJsonToXmlString(table: string, json: any){
+function singleRecordToXmlString(table: string, record: PrimitiveRecord){
   // client side xml creator for unloads - this is not the unload itself but
   // the xml representation of a single record
   const xmlDoc = document.implementation.createDocument('', 'unload', null);
@@ -32,9 +39,9 @@ function singleJsonToXmlString(table: string, json: any){
   xmlDoc.documentElement.appendChild(tableElement); 
   
 
-  for (const field in json){
+  for (const field in record){
     const element = xmlDoc.createElement(field);
-    element.textContent = json[field]
+    element.textContent = record[field].toString();
     tableElement.appendChild(element)
   }
 
@@ -44,8 +51,8 @@ function singleJsonToXmlString(table: string, json: any){
   return xmlString;
 }
 
-function multiJsonToXmlString(table: string, jsonList: any[]){
-  const xmlStringList = jsonList.map(json => singleJsonToXmlString(table, json));
+function multiRecordToXmlString(table: string, recordList: PrimitiveRecord[]){
+  const xmlStringList = recordList.map(record => singleRecordToXmlString(table, record));
 
   return xmlStringList.join('');
 }
